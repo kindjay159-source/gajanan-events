@@ -117,6 +117,7 @@ document.getElementById('sendEnquiry').addEventListener('click',()=>{
   document.getElementById('status').textContent='Opening WhatsApp with your enquiry…';
   window.location.assign(waUrl);
 });
+</script>
 <script type="module">
 try {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) throw new Error('Reduced motion preference');
@@ -185,4 +186,4 @@ try {
   animate();
   document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(raf);raf=0;}else if(!raf)animate();});
 } catch(e) { /* Existing hero photo remains as a graceful fallback if WebGL/CDN is unavailable. */ }
-</script></script></body></html>
+</script></body></html>
