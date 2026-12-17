@@ -109,6 +109,66 @@ button.btn {
 #sendEnquiry.btn:before{content:"";position:absolute;inset:1px 12% auto;height:1px;border-radius:50%;background:rgba(255,255,255,.9);pointer-events:none}
 #sendEnquiry.btn:hover,#sendEnquiry.btn:focus-visible{transform:translateY(-2px);box-shadow:0 14px 30px rgba(62,42,12,.28),inset 0 1px 0 #fff!important;outline:none}
 #sendEnquiry.btn:active{transform:scale(.97)}
+
+/* Unified rounded glass buttons with a playful bounce */
+.btn, button.btn, .hero article > a.btn, #sendEnquiry.btn {
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:8px;
+  min-height:50px;
+  padding:14px 27px !important;
+  border:1px solid rgba(255,255,255,.72) !important;
+  border-radius:999px !important;
+  color:#211707 !important;
+  background:linear-gradient(135deg,rgba(255,255,255,.62),rgba(240,209,139,.48) 48%,rgba(189,141,54,.58)) !important;
+  -webkit-backdrop-filter:blur(20px) saturate(180%) !important;
+  backdrop-filter:blur(20px) saturate(180%) !important;
+  box-shadow:0 9px 26px rgba(62,42,12,.22),inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(145,101,30,.16) !important;
+  text-shadow:none !important;
+  font-weight:800 !important;
+  letter-spacing:.8px;
+  position:relative;
+  overflow:hidden;
+  transition:transform .24s cubic-bezier(.2,.8,.2,1),box-shadow .24s ease,filter .24s ease !important;
+  -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;
+}
+.btn:before, button.btn:before {
+  content:"";
+  position:absolute;
+  inset:1px 12% auto;
+  height:1px;
+  border-radius:50%;
+  background:rgba(255,255,255,.95);
+  pointer-events:none;
+}
+.btn:hover, .btn:focus-visible, button.btn:hover, button.btn:focus-visible {
+  animation:buttonBounce .58s ease both;
+  filter:brightness(1.07);
+  box-shadow:0 15px 32px rgba(62,42,12,.28),0 0 0 4px rgba(212,170,86,.16),inset 0 1px 0 #fff !important;
+  outline:none;
+}
+.btn:active, button.btn:active {
+  transform:scale(.92) !important;
+  filter:brightness(.96);
+  box-shadow:0 4px 12px rgba(62,42,12,.2),inset 0 3px 9px rgba(75,48,8,.2) !important;
+}
+#sendEnquiry.btn { width:100%; margin-top:18px; text-transform:uppercase; }
+@keyframes buttonBounce {
+  0%{transform:translateY(0) scale(1)}
+  30%{transform:translateY(-7px) scale(1.045)}
+  55%{transform:translateY(1px) scale(.985)}
+  78%{transform:translateY(-3px) scale(1.015)}
+  100%{transform:translateY(0) scale(1)}
+}
+@media(max-width:700px) {
+  .btn,button.btn,.hero article > a.btn,#sendEnquiry.btn { min-height:47px; padding:13px 21px !important; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .btn,button.btn,.btn:hover,button.btn:hover { animation:none !important; transition:none !important; }
+}
+
 </style></head><body>
 <header><div class="wrap"><nav><a class="logo" href="#"><img src="assets/gajanan-logo.webp" alt="Gajanan Events official logo"><span>GAJANAN <b>EVENTS</b></span></a><div class="nav-links"><a href="#services">Services</a><a href="#gallery">Gallery</a><a href="#about">About</a><a href="#contact">Enquiry</a></div></nav></div></header>
 <main><section class="hero"><canvas class="hero-stage" id="heroStage" aria-hidden="true"></canvas><div class="wrap"><article><div class="tag">Plan · Organize · Execute</div><h1>Every event.<br>One trusted team.</h1><p>Event manpower, security personnel, volunteers and on-ground support for festivals, celebrations and all types of events in Vadodara and beyond.</p><a class="btn" href="#contact">Send an enquiry ↗</a></article></div></section>
