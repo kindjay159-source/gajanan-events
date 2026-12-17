@@ -460,48 +460,5 @@ try {
   document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(raf);raf=0;}else if(!raf)animate();});
 } catch(e) { /* Existing hero photo remains as a graceful fallback if WebGL/CDN is unavailable. */ }
 </script>
-<script>
-(()=>{
- const btn=document.querySelector('.hero article > a.btn');
- if(!btn)return;
- btn.classList.add('hero-enquiry-character');
- const label=document.createElement('span');label.className='button-label';
- while(btn.firstChild)label.appendChild(btn.firstChild);
- const dancer=document.createElement('span');dancer.className='button-character dancer';dancer.textContent='🕺';dancer.setAttribute('aria-hidden','true');
- btn.append(dancer,label);
- let timer;
- const activate=()=>{clearTimeout(timer);btn.classList.add('character-active');timer=setTimeout(()=>btn.classList.remove('character-active'),2600)};
- btn.addEventListener('pointerdown',activate);
- btn.addEventListener('touchstart',activate,{passive:true});
- btn.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')activate()});
-})();
-</script>
-<script>
-/* Premium slow eased scroll: let the dancer finish before the page glides down */
-document.addEventListener('click',e=>{
- const link=e.target.closest('.hero article > a.hero-enquiry-character');
- if(!link)return;
- e.preventDefault();e.stopImmediatePropagation();
- link.classList.add('character-active');
- window.setTimeout(()=>{
-  link.classList.remove('character-active');
-  const target=document.querySelector('#contact');
-  if(!target)return;
-  const startY=window.scrollY;
-  const headerHeight=document.querySelector('header')?.getBoundingClientRect().height||76;
-  const endY=target.getBoundingClientRect().top+window.scrollY-headerHeight-16;
-  const distance=endY-startY;
-  const duration=2900;
-  let startTime=null;
-  // Smooth quintic ease-in-out with a longer, softer glide and landing.
-  const ease=t=>t<.5?16*t*t*t*t*t:1-Math.pow(-2*t+2,5)/2;
-  const step=now=>{
-   if(startTime===null)startTime=now;
-   const progress=Math.min((now-startTime)/duration,1);
-   window.scrollTo(0,startY+distance*ease(progress));
-   if(progress<1)requestAnimationFrame(step);
-  };
-  requestAnimationFrame(step);
- },2350);
-},true);
-</script>\n</body></html>
+
+\n</body></html>
