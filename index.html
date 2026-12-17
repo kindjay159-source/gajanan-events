@@ -105,10 +105,10 @@ document.getElementById('sendEnquiry').addEventListener('click',()=>{
   const v=id=>document.getElementById(id).value.trim();
   const message=[
     '✨ GAJANAN EVENTS','','━━━━━━━━━━━━━━━━━━━━','📩 NEW CUSTOMER ENQUIRY','━━━━━━━━━━━━━━━━━━━━',
-    '','👤 CUSTOMER INFORMATION','','Name:','   '+v('name'),'','Mobile Number:','   '+v('phone'),
-    '','Age:','   '+v('age')+' years','','Email Address:','   '+(v('email')||'Not provided'),
-    '','City:','   '+v('city'),'','━━━━━━━━━━━━━━━━━━━━','🎪 EVENT REQUIREMENTS','━━━━━━━━━━━━━━━━━━━━',
-    '','Service Required:','   '+v('service'),'','Event Date / Details:','   '+(v('details')||'Not provided'),
+    '','👤 CUSTOMER INFORMATION','','➤ Name:','   • '+v('name'),'','➤ Mobile Number:','   • '+v('phone'),
+    '','➤ Age:','   • '+v('age')+' years','','➤ Email Address:','   • '+(v('email')||'Not provided'),
+    '','➤ City:','   • '+v('city'),'','━━━━━━━━━━━━━━━━━━━━','🎪 EVENT REQUIREMENTS','━━━━━━━━━━━━━━━━━━━━',
+    '','➤ Service Required:','   • '+v('service'),'','➤ Event Date / Details:','   • '+(v('details')||'Not provided'),
     '','━━━━━━━━━━━━━━━━━━━━','📞 FOLLOW-UP','',
     'The customer is interested in our services. Please contact them to discuss availability, pricing and further details.',
     '','Thank you for choosing GAJANAN EVENTS.','Your Event, Our Responsibility. ✨'
