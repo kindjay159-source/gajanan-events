@@ -289,6 +289,32 @@ button.btn {
   }
 }
 
+
+/* GAJANAN spider-web glass button interaction */
+.btn.spider-button{isolation:isolate;overflow:hidden;position:relative}
+.spider-button .spider-web{
+  position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;
+  background-image:
+    repeating-conic-gradient(from 0deg at 14% 50%,transparent 0deg 14deg,rgba(255,224,157,.78) 14.4deg 14.9deg,transparent 15.3deg 30deg),
+    radial-gradient(circle at 14% 50%,transparent 0 13%,rgba(255,224,157,.78) 13.3% 13.8%,transparent 14.1% 27%,rgba(255,224,157,.7) 27.3% 27.8%,transparent 28.1% 42%,rgba(255,224,157,.62) 42.3% 42.8%,transparent 43.1% 58%);
+  -webkit-mask-image:linear-gradient(90deg,#000 0%,#000 66%,transparent 100%);
+  mask-image:linear-gradient(90deg,#000 0%,#000 66%,transparent 100%);
+  transition:opacity .22s ease;
+}
+.spider-button .button-spider{
+  position:absolute;z-index:3;left:13px;top:-28px;font-size:23px;line-height:1;
+  opacity:0;filter:sepia(1) saturate(3) hue-rotate(350deg) drop-shadow(0 0 5px #ffd477);
+  transform:translateY(-8px) rotate(-12deg);pointer-events:none;
+}
+.spider-button .button-label{position:relative;z-index:2}
+.spider-button.web-active .spider-web{opacity:1;animation:webSpread .72s cubic-bezier(.2,.75,.25,1) both}
+.spider-button.web-active .button-spider{opacity:1;animation:spiderDrop .52s cubic-bezier(.2,.8,.25,1) both}
+.spider-button.web-active{box-shadow:0 0 24px rgba(255,190,78,.42),0 12px 30px rgba(35,24,10,.25),inset 0 1px 0 #fff!important}
+@keyframes webSpread{0%{opacity:0;transform:scale(.45);transform-origin:left center}55%{opacity:1}100%{opacity:.94;transform:scale(1);transform-origin:left center}}
+@keyframes spiderDrop{0%{opacity:0;transform:translateY(-10px) rotate(-20deg)}70%{opacity:1;transform:translateY(31px) rotate(8deg)}100%{opacity:1;transform:translateY(25px) rotate(0)}}
+@media(hover:hover){.spider-button:hover .spider-web,.spider-button:focus-visible .spider-web{opacity:1;animation:webSpread .72s ease both}.spider-button:hover .button-spider,.spider-button:focus-visible .button-spider{opacity:1;animation:spiderDrop .52s ease both}}
+@media(prefers-reduced-motion:reduce){.spider-button .spider-web,.spider-button .button-spider{animation:none!important;transition:none!important}.spider-button.web-active .spider-web{opacity:1}.spider-button.web-active .button-spider{opacity:1;transform:translateY(25px)}}
+
 </style></head><body>
 <header><div class="wrap"><nav><a class="logo" href="#"><img src="assets/gajanan-logo.webp" alt="Gajanan Events official logo"><span>GAJANAN <b>EVENTS</b></span></a><div class="nav-links"><a href="#services">Services</a><a href="#gallery">Gallery</a><a href="#about">About</a><a href="#contact">Enquiry</a></div></nav></div></header>
 <main><section class="hero"><canvas class="hero-stage" id="heroStage" aria-hidden="true"></canvas><div class="wrap"><article><div class="tag">Plan · Organize · Execute</div><h1>Every event.<br>One trusted team.</h1><p>Event manpower, security personnel, volunteers and on-ground support for festivals, celebrations and all types of events in Vadodara and beyond.</p><a class="btn" href="#contact">Send an enquiry ↗</a></article></div></section>
@@ -444,4 +470,24 @@ try {
   animate();
   document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(raf);raf=0;}else if(!raf)animate();});
 } catch(e) { /* Existing hero photo remains as a graceful fallback if WebGL/CDN is unavailable. */ }
-</script></body></html>
+</script>
+<script>
+(()=>{
+ const targets=[document.querySelector('.hero article > a.btn'),document.getElementById('sendEnquiry')].filter(Boolean);
+ targets.forEach(btn=>{
+   btn.classList.add('spider-button');
+   const label=document.createElement('span');label.className='button-label';
+   while(btn.firstChild) label.appendChild(btn.firstChild);
+   const web=document.createElement('span');web.className='spider-web';web.setAttribute('aria-hidden','true');
+   const spider=document.createElement('span');spider.className='button-spider';spider.setAttribute('aria-hidden','true');spider.textContent='🕷';
+   btn.append(web,spider,label);
+   let timer;
+   const activate=()=>{clearTimeout(timer);btn.classList.add('web-active');timer=setTimeout(()=>btn.classList.remove('web-active'),1900)};
+   btn.addEventListener('pointerdown',activate);
+   btn.addEventListener('touchstart',activate,{passive:true});
+   btn.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')activate()});
+ });
+})();
+</script>
+
+</body></html>
