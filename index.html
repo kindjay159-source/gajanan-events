@@ -292,6 +292,35 @@ button.btn {
 
 
 
+
+/* Premium interaction polish: consistent bounce for every button */
+.btn, button, .nav-links a, a[role="button]{
+  transform-origin:center;
+  transition:transform .28s cubic-bezier(.2,.75,.25,1),box-shadow .28s ease,filter .28s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.btn:hover,button:hover,.nav-links a:hover,a[role="button"]:hover{
+  transform:translateY(-2px);
+  filter:brightness(1.035);
+}
+.btn.is-bouncing,button.is-bouncing,.nav-links a.is-bouncing,a[role="button"].is-bouncing,
+.btn:active,button:active,.nav-links a:active,a[role="button"]:active{
+  animation:premiumButtonBounce .72s cubic-bezier(.2,.8,.25,1) both!important;
+}
+@keyframes premiumButtonBounce{
+  0%{transform:translateY(0) scale(1)}
+  24%{transform:translateY(-6px) scale(1.035)}
+  46%{transform:translateY(1px) scale(.985)}
+  68%{transform:translateY(-3px) scale(1.018)}
+  86%{transform:translateY(1px) scale(.995)}
+  100%{transform:translateY(0) scale(1)}
+}
+/* Smooth, deliberate section navigation with a soft landing */
+html{scroll-behavior:auto!important;scroll-padding-top:92px}
+@media(prefers-reduced-motion:reduce){
+  .btn,button,.nav-links a,a[role="button"]{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto!important}
+}
 </style></head><body>
 <header><div class="wrap"><nav><a class="logo" href="#"><img src="assets/gajanan-logo.webp" alt="Gajanan Events official logo"><span>GAJANAN <b>EVENTS</b></span></a><div class="nav-links"><a href="#services">Services</a><a href="#gallery">Gallery</a><a href="#about">About</a><a href="#contact">Enquiry</a></div></nav></div></header>
 <main><section class="hero"><canvas class="hero-stage" id="heroStage" aria-hidden="true"></canvas><div class="wrap"><article><div class="tag">Plan · Organize · Execute</div><h1>Every event.<br>One trusted team.</h1><p>Event manpower, security personnel, volunteers and on-ground support for festivals, celebrations and all types of events in Vadodara and beyond.</p><a class="btn" href="#contact">Send an enquiry ↗</a></article></div></section>
@@ -427,7 +456,58 @@ try {
   scene.add(new THREE.AmbientLight(0xffffff,.85));
   const key=new THREE.PointLight(0xffd08a,55,30);key.position.set(0,7,5);scene.add(key);
   let raf=0;
-  function resize(){const w=host.clientWidth,h=host.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false);}
+  function resize(){const w=host.clientWidth,h=host.clientHeight;camera.aspect=w/h;camera.up
+<script>
+(()=> {
+  const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const interactiveSelector='.btn,button,.nav-links a,a[role="button"]';
+  document.addEventListener('pointerdown',event=>{
+    const control=event.target.closest(interactiveSelector);
+    if(!control||reduceMotion)return;
+    control.classList.remove('is-bouncing');
+    void control.offsetWidth;
+    control.classList.add('is-bouncing');
+    window.setTimeout(()=>control.classList.remove('is-bouncing'),760);
+  },{passive:true});
+  document.addEventListener('keydown',event=>{
+    if(event.key!=='Enter'&&event.key!==' ')return;
+    const control=event.target.closest(interactiveSelector);
+    if(!control||reduceMotion)return;
+    control.classList.remove('is-bouncing');
+    void control.offsetWidth;
+    control.classList.add('is-bouncing');
+    window.setTimeout(()=>control.classList.remove('is-bouncing'),760);
+  });
+  document.addEventListener('click',event=>{
+    const link=event.target.closest('a[href^="#"]');
+    if(!link)return;
+    const hash=link.getAttribute('href');
+    if(!hash)return;
+    let target;
+    try{target=hash==='#'?document.documentElement:document.querySelector(hash)}catch(e){return}
+    if(!target)return;
+    event.preventDefault();
+    if(hash!=='#')history.pushState(null,'',hash);
+    const header=document.querySelector('header');
+    const offset=hash==='#'?0:(header?.getBoundingClientRect().height||0)+14;
+    const start=window.scrollY;
+    const destination=hash==='#'?0:target.getBoundingClientRect().top+start-offset;
+    const distance=destination-start;
+    if(reduceMotion||Math.abs(distance)<2){window.scrollTo(0,destination);return}
+    const duration=Math.min(2400,Math.max(1700,Math.abs(distance)*1.15));
+    let startTime=null;
+    const ease=t=>t<.5?16*t*t*t*t*t:1-Math.pow(-2*t+2,5)/2;
+    const frame=now=>{
+      if(startTime===null)startTime=now;
+      const progress=Math.min((now-startTime)/duration,1);
+      window.scrollTo(0,start+distance*ease(progress));
+      if(progress<1)requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+  },true);
+})();
+</script>
+dateProjectionMatrix();renderer.setSize(w,h,false);}
   window.addEventListener('resize',resize,{passive:true});
   const clock=new THREE.Clock();
   function animate(){
