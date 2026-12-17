@@ -81,6 +81,24 @@ button.btn {
   .btn,.nav-links a { transition:none!important; }
 }
 
+
+/* Clean, consistent WhatsApp enquiry button */
+#sendEnquiry.btn{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  width:100%;min-height:54px;margin-top:18px;padding:15px 22px;
+  border:1px solid #b98732;border-radius:12px;
+  background:linear-gradient(180deg,#e8bd68 0%,#c8943d 100%);
+  color:#20170b;font:700 14px/1.2 Arial,sans-serif;
+  letter-spacing:.45px;text-transform:none;text-align:center;
+  box-shadow:0 5px 14px rgba(103,69,20,.18);
+  backdrop-filter:none;-webkit-backdrop-filter:none;
+  transform:none;transition:background .2s ease,box-shadow .2s ease,transform .2s ease;
+}
+#sendEnquiry.btn:hover,#sendEnquiry.btn:focus-visible{
+  background:linear-gradient(180deg,#f0cd83 0%,#d5a44f 100%);
+  box-shadow:0 8px 20px rgba(103,69,20,.24);transform:translateY(-1px);outline:none;
+}
+#sendEnquiry.btn:active{transform:translateY(0);box-shadow:0 3px 8px rgba(103,69,20,.18)}
 </style></head><body>
 <header><div class="wrap"><nav><a class="logo" href="#"><img src="assets/gajanan-logo.webp" alt="Gajanan Events official logo"><span>GAJANAN <b>EVENTS</b></span></a><div class="nav-links"><a href="#services">Services</a><a href="#gallery">Gallery</a><a href="#about">About</a><a href="#contact">Enquiry</a></div></nav></div></header>
 <main><section class="hero"><canvas class="hero-stage" id="heroStage" aria-hidden="true"></canvas><div class="wrap"><article><div class="tag">Plan · Organize · Execute</div><h1>Every event.<br>One trusted team.</h1><p>Event manpower, security personnel, volunteers and on-ground support for festivals, celebrations and all types of events in Vadodara and beyond.</p><a class="btn" href="#contact">Send an enquiry ↗</a></article></div></section>
