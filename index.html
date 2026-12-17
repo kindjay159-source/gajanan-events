@@ -317,6 +317,40 @@ button.btn {
 }
 /* Premium, deliberate section scrolling with a soft landing */
 html{scroll-behavior:auto!important;scroll-padding-top:92px}
+
+/* Restore the direct WhatsApp contact link to its simple, original text-link look */
+.contact-grid > div p a.btn{
+  display:inline !important;
+  width:auto !important;
+  min-height:0 !important;
+  margin:0 !important;
+  padding:0 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:none !important;
+  color:inherit !important;
+  box-shadow:none !important;
+  -webkit-backdrop-filter:none !important;
+  backdrop-filter:none !important;
+  font:inherit !important;
+  font-weight:normal !important;
+  letter-spacing:normal !important;
+  text-transform:none !important;
+  text-shadow:none !important;
+  overflow:visible !important;
+  animation:none !important;
+  transition:none !important;
+}
+.contact-grid > div p a.btn:before{content:none !important}
+.contact-grid > div p a.btn:hover,
+.contact-grid > div p a.btn:focus-visible,
+.contact-grid > div p a.btn:active{
+  transform:none !important;
+  filter:none !important;
+  box-shadow:none !important;
+  text-decoration:underline;
+}
+
 </style></head><body>
 <header><div class="wrap"><nav><a class="logo" href="#"><img src="assets/gajanan-logo.webp" alt="Gajanan Events official logo"><span>GAJANAN <b>EVENTS</b></span></a><div class="nav-links"><a href="#services">Services</a><a href="#gallery">Gallery</a><a href="#about">About</a><a href="#contact">Enquiry</a></div></nav></div></header>
 <main><section class="hero"><canvas class="hero-stage" id="heroStage" aria-hidden="true"></canvas><div class="wrap"><article><div class="tag">Plan · Organize · Execute</div><h1>Every event.<br>One trusted team.</h1><p>Event manpower, security personnel, volunteers and on-ground support for festivals, celebrations and all types of events in Vadodara and beyond.</p><a class="btn" href="#contact">Send an enquiry ↗</a></article></div></section>
