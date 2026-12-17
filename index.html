@@ -291,21 +291,23 @@ button.btn {
 
 
 
-/* GAJANAN corner-character button animations */
-.character-button{position:relative!important;isolation:isolate;overflow:hidden!important}
-.character-button .button-label{position:relative;z-index:2}
-.character-button .button-character{position:absolute;z-index:3;bottom:-5px;font-size:27px;line-height:1;opacity:0;pointer-events:none;filter:drop-shadow(0 2px 5px rgba(0,0,0,.4));transform:translateY(18px) scale(.65)}
-.character-button .button-character.dancer{left:9px;transform-origin:bottom center}
-.character-button .button-character.bouncer{right:9px;transform-origin:bottom center;font-size:25px}
-.character-button.character-active .button-character.dancer{opacity:1;animation:dancerPop .38s ease-out both,dancerGroove .72s .38s ease-in-out 2}
-.character-button.character-active .button-character.bouncer{opacity:1;animation:bouncerArrive .52s cubic-bezier(.2,.8,.25,1) both,bouncerStand .7s .52s ease-in-out 2}
-.character-button.character-active{box-shadow:0 0 24px rgba(255,190,78,.42),0 12px 30px rgba(35,24,10,.25),inset 0 1px 0 #fff!important}
-@keyframes dancerPop{from{opacity:0;transform:translateY(18px) scale(.65)}to{opacity:1;transform:translateY(0) scale(1)}}
-@keyframes dancerGroove{0%,100%{transform:translateY(0) rotate(-12deg) scale(1)}25%{transform:translateY(-5px) rotate(12deg) scale(1.08)}50%{transform:translateY(0) rotate(-8deg) scale(1)}75%{transform:translateY(-4px) rotate(10deg) scale(1.06)}}
-@keyframes bouncerArrive{from{opacity:0;transform:translate(16px,16px) scale(.65)}to{opacity:1;transform:translate(0,0) scale(1)}}
-@keyframes bouncerStand{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
-@media(hover:hover){.character-button:hover .button-character,.character-button:focus-visible .button-character{opacity:1}.character-button:hover .button-character.dancer,.character-button:focus-visible .button-character.dancer{animation:dancerPop .38s ease-out both,dancerGroove .72s .38s ease-in-out 2}.character-button:hover .button-character.bouncer,.character-button:focus-visible .button-character.bouncer{animation:bouncerArrive .52s ease-out both,bouncerStand .7s .52s ease-in-out 2}}
-@media(prefers-reduced-motion:reduce){.character-button .button-character{animation:none!important}.character-button.character-active .button-character{opacity:1;transform:none}}
+
+/* Premium dual-character hero enquiry button */
+.hero-enquiry-character{position:relative!important;isolation:isolate;overflow:hidden!important;padding-left:76px!important;padding-right:76px!important}
+.hero-enquiry-character .button-label{position:relative;z-index:2;white-space:nowrap}
+.hero-enquiry-character .button-character{position:absolute;z-index:3;bottom:3px;font-size:25px;line-height:1;opacity:0;pointer-events:none;filter:drop-shadow(0 2px 7px rgba(0,0,0,.55));}
+.hero-enquiry-character .button-character.dancer{left:12px;transform-origin:bottom center}
+.hero-enquiry-character .button-character.bouncer{right:12px;font-size:24px;transform-origin:bottom center}
+.hero-enquiry-character.character-active .button-character.dancer{opacity:1;animation:premiumDancerIn .55s cubic-bezier(.2,.8,.2,1) both,premiumDancerMove .9s .55s ease-in-out 2}
+.hero-enquiry-character.character-active .button-character.bouncer{opacity:1;animation:premiumBouncerIn .65s cubic-bezier(.2,.8,.2,1) both,premiumBouncerMove 1.1s .65s ease-in-out 2}
+.hero-enquiry-character.character-active{box-shadow:0 0 28px rgba(212,170,86,.32),0 14px 34px rgba(20,10,35,.3),inset 0 1px 0 rgba(255,255,255,.95)!important}
+@keyframes premiumDancerIn{from{opacity:0;transform:translate(-8px,16px) scale(.72)}to{opacity:1;transform:translate(0,0) scale(1)}}
+@keyframes premiumDancerMove{0%,100%{transform:rotate(-8deg) translateY(0)}25%{transform:rotate(10deg) translateY(-5px)}50%{transform:rotate(-5deg) translateY(0)}75%{transform:rotate(9deg) translateY(-4px)}}
+@keyframes premiumBouncerIn{from{opacity:0;transform:translate(10px,14px) scale(.76)}to{opacity:1;transform:translate(0,0) scale(1)}}
+@keyframes premiumBouncerMove{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@media(hover:hover){.hero-enquiry-character:hover .button-character,.hero-enquiry-character:focus-visible .button-character{opacity:1}.hero-enquiry-character:hover .button-character.dancer,.hero-enquiry-character:focus-visible .button-character.dancer{animation:premiumDancerIn .55s ease both,premiumDancerMove .9s .55s ease-in-out 2}.hero-enquiry-character:hover .button-character.bouncer,.hero-enquiry-character:focus-visible .button-character.bouncer{animation:premiumBouncerIn .65s ease both,premiumBouncerMove 1.1s .65s ease-in-out 2}}
+@media(max-width:700px){.hero-enquiry-character{padding-left:62px!important;padding-right:62px!important}.hero-enquiry-character .button-character.dancer{left:8px}.hero-enquiry-character .button-character.bouncer{right:8px}}
+@media(prefers-reduced-motion:reduce){.hero-enquiry-character .button-character{animation:none!important}.hero-enquiry-character.character-active .button-character{opacity:1}}
 </style></head><body>
 <header><div class="wrap"><nav><a class="logo" href="#"><img src="assets/gajanan-logo.webp" alt="Gajanan Events official logo"><span>GAJANAN <b>EVENTS</b></span></a><div class="nav-links"><a href="#services">Services</a><a href="#gallery">Gallery</a><a href="#about">About</a><a href="#contact">Enquiry</a></div></nav></div></header>
 <main><section class="hero"><canvas class="hero-stage" id="heroStage" aria-hidden="true"></canvas><div class="wrap"><article><div class="tag">Plan · Organize · Execute</div><h1>Every event.<br>One trusted team.</h1><p>Event manpower, security personnel, volunteers and on-ground support for festivals, celebrations and all types of events in Vadodara and beyond.</p><a class="btn" href="#contact">Send an enquiry ↗</a></article></div></section>
@@ -463,31 +465,46 @@ try {
 } catch(e) { /* Existing hero photo remains as a graceful fallback if WebGL/CDN is unavailable. */ }
 </script>
 <script>
-(()=> {
- const targets=[
-  {el:document.querySelector('.hero article > a.btn'),kind:'dancer',symbol:'🕺'},
-  {el:document.getElementById('sendEnquiry'),kind:'bouncer',symbol:'🕴️'}
- ].filter(x=>x.el);
- targets.forEach(({el,kind,symbol})=>{
-  el.classList.add('character-button');
-  const label=document.createElement('span');label.className='button-label';
-  while(el.firstChild)label.appendChild(el.firstChild);
-  const character=document.createElement('span');character.className='button-character '+kind;
-  character.setAttribute('aria-hidden','true');character.textContent=symbol;
-  el.append(character,label);
-  let timer;
-  const activate=()=>{clearTimeout(timer);el.classList.add('character-active');timer=setTimeout(()=>el.classList.remove('character-active'),1750)};
-  el.addEventListener('pointerdown',activate);
-  el.addEventListener('touchstart',activate,{passive:true});
-  el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')activate()});
- });
+(()=>{
+ const btn=document.querySelector('.hero article > a.btn');
+ if(!btn)return;
+ btn.classList.add('hero-enquiry-character');
+ const label=document.createElement('span');label.className='button-label';
+ while(btn.firstChild)label.appendChild(btn.firstChild);
+ const dancer=document.createElement('span');dancer.className='button-character dancer';dancer.textContent='🕺';dancer.setAttribute('aria-hidden','true');
+ const bouncer=document.createElement('span');bouncer.className='button-character bouncer';bouncer.textContent='🕴️';bouncer.setAttribute('aria-hidden','true');
+ btn.append(dancer,bouncer,label);
+ let timer;
+ const activate=()=>{clearTimeout(timer);btn.classList.add('character-active');timer=setTimeout(()=>btn.classList.remove('character-active'),1850)};
+ btn.addEventListener('pointerdown',activate);
+ btn.addEventListener('touchstart',activate,{passive:true});
+ btn.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')activate()});
 })();
 </script>
 <script>
+/* Premium eased scroll: allow both corner characters to finish their entrance first */
 document.addEventListener('click',e=>{
- const link=e.target.closest('.hero article > a.character-button');
+ const link=e.target.closest('.hero article > a.hero-enquiry-character');
  if(!link)return;
- e.preventDefault();e.stopImmediatePropagation();link.classList.add('character-active');
- window.setTimeout(()=>{link.classList.remove('character-active');document.querySelector('#contact')?.scrollIntoView({behavior:'smooth',block:'start'});},1750);
+ e.preventDefault();e.stopImmediatePropagation();
+ link.classList.add('character-active');
+ window.setTimeout(()=>{
+  link.classList.remove('character-active');
+  const target=document.querySelector('#contact');
+  if(!target)return;
+  const startY=window.scrollY;
+  const endY=target.getBoundingClientRect().top+window.scrollY-92;
+  const distance=endY-startY;
+  const duration=1350;
+  let startTime=null;
+  const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+  const step=now=>{
+   if(startTime===null)startTime=now;
+   const progress=Math.min((now-startTime)/duration,1);
+   window.scrollTo(0,startY+distance*ease(progress));
+   if(progress<1)requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+ },1850);
 },true);
 </script>\n</body></html>
