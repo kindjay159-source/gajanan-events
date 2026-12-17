@@ -292,21 +292,17 @@ button.btn {
 
 
 
-/* Premium dual-character hero enquiry button */
-.hero-enquiry-character{position:relative!important;isolation:isolate;overflow:hidden!important;padding-left:76px!important;padding-right:76px!important}
+/* Single-character hero enquiry button: Punjabi dancer only */
+.hero-enquiry-character{position:relative!important;isolation:isolate;overflow:hidden!important;padding-left:62px!important;padding-right:28px!important}
 .hero-enquiry-character .button-label{position:relative;z-index:2;white-space:nowrap}
-.hero-enquiry-character .button-character{position:absolute;z-index:3;bottom:3px;font-size:25px;line-height:1;opacity:0;pointer-events:none;filter:drop-shadow(0 2px 7px rgba(0,0,0,.55));}
+.hero-enquiry-character .button-character{position:absolute;z-index:3;bottom:3px;font-size:25px;line-height:1;opacity:0;pointer-events:none;filter:drop-shadow(0 2px 7px rgba(0,0,0,.55))}
 .hero-enquiry-character .button-character.dancer{left:12px;transform-origin:bottom center}
-.hero-enquiry-character .button-character.bouncer{right:12px;font-size:24px;transform-origin:bottom center}
-.hero-enquiry-character.character-active .button-character.dancer{opacity:1;animation:premiumDancerIn .55s cubic-bezier(.2,.8,.2,1) both,premiumDancerMove .9s .55s ease-in-out 2}
-.hero-enquiry-character.character-active .button-character.bouncer{opacity:1;animation:premiumBouncerIn .65s cubic-bezier(.2,.8,.2,1) both,premiumBouncerMove 1.1s .65s ease-in-out 2}
+.hero-enquiry-character.character-active .button-character.dancer{opacity:1;animation:premiumDancerIn .7s cubic-bezier(.2,.8,.2,1) both,premiumDancerMove 1.05s .7s ease-in-out 2}
 .hero-enquiry-character.character-active{box-shadow:0 0 28px rgba(212,170,86,.32),0 14px 34px rgba(20,10,35,.3),inset 0 1px 0 rgba(255,255,255,.95)!important}
 @keyframes premiumDancerIn{from{opacity:0;transform:translate(-8px,16px) scale(.72)}to{opacity:1;transform:translate(0,0) scale(1)}}
 @keyframes premiumDancerMove{0%,100%{transform:rotate(-8deg) translateY(0)}25%{transform:rotate(10deg) translateY(-5px)}50%{transform:rotate(-5deg) translateY(0)}75%{transform:rotate(9deg) translateY(-4px)}}
-@keyframes premiumBouncerIn{from{opacity:0;transform:translate(10px,14px) scale(.76)}to{opacity:1;transform:translate(0,0) scale(1)}}
-@keyframes premiumBouncerMove{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
-@media(hover:hover){.hero-enquiry-character:hover .button-character,.hero-enquiry-character:focus-visible .button-character{opacity:1}.hero-enquiry-character:hover .button-character.dancer,.hero-enquiry-character:focus-visible .button-character.dancer{animation:premiumDancerIn .55s ease both,premiumDancerMove .9s .55s ease-in-out 2}.hero-enquiry-character:hover .button-character.bouncer,.hero-enquiry-character:focus-visible .button-character.bouncer{animation:premiumBouncerIn .65s ease both,premiumBouncerMove 1.1s .65s ease-in-out 2}}
-@media(max-width:700px){.hero-enquiry-character{padding-left:62px!important;padding-right:62px!important}.hero-enquiry-character .button-character.dancer{left:8px}.hero-enquiry-character .button-character.bouncer{right:8px}}
+@media(hover:hover){.hero-enquiry-character:hover .button-character.dancer,.hero-enquiry-character:focus-visible .button-character.dancer{opacity:1;animation:premiumDancerIn .7s ease both,premiumDancerMove 1.05s .7s ease-in-out 2}}
+@media(max-width:700px){.hero-enquiry-character{padding-left:58px!important;padding-right:20px!important}.hero-enquiry-character .button-character.dancer{left:8px}}
 @media(prefers-reduced-motion:reduce){.hero-enquiry-character .button-character{animation:none!important}.hero-enquiry-character.character-active .button-character{opacity:1}}
 </style></head><body>
 <header><div class="wrap"><nav><a class="logo" href="#"><img src="assets/gajanan-logo.webp" alt="Gajanan Events official logo"><span>GAJANAN <b>EVENTS</b></span></a><div class="nav-links"><a href="#services">Services</a><a href="#gallery">Gallery</a><a href="#about">About</a><a href="#contact">Enquiry</a></div></nav></div></header>
@@ -472,17 +468,16 @@ try {
  const label=document.createElement('span');label.className='button-label';
  while(btn.firstChild)label.appendChild(btn.firstChild);
  const dancer=document.createElement('span');dancer.className='button-character dancer';dancer.textContent='🕺';dancer.setAttribute('aria-hidden','true');
- const bouncer=document.createElement('span');bouncer.className='button-character bouncer';bouncer.textContent='🕴️';bouncer.setAttribute('aria-hidden','true');
- btn.append(dancer,bouncer,label);
+ btn.append(dancer,label);
  let timer;
- const activate=()=>{clearTimeout(timer);btn.classList.add('character-active');timer=setTimeout(()=>btn.classList.remove('character-active'),1850)};
+ const activate=()=>{clearTimeout(timer);btn.classList.add('character-active');timer=setTimeout(()=>btn.classList.remove('character-active'),2600)};
  btn.addEventListener('pointerdown',activate);
  btn.addEventListener('touchstart',activate,{passive:true});
  btn.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')activate()});
 })();
 </script>
 <script>
-/* Premium eased scroll: allow both corner characters to finish their entrance first */
+/* Premium slow eased scroll: let the dancer finish before the page glides down */
 document.addEventListener('click',e=>{
  const link=e.target.closest('.hero article > a.hero-enquiry-character');
  if(!link)return;
@@ -496,9 +491,9 @@ document.addEventListener('click',e=>{
   const headerHeight=document.querySelector('header')?.getBoundingClientRect().height||76;
   const endY=target.getBoundingClientRect().top+window.scrollY-headerHeight-16;
   const distance=endY-startY;
-  const duration=1650;
+  const duration=2900;
   let startTime=null;
-  // Quintic ease-in-out: gentle start, fluid travel, and a soft landing.
+  // Smooth quintic ease-in-out with a longer, softer glide and landing.
   const ease=t=>t<.5?16*t*t*t*t*t:1-Math.pow(-2*t+2,5)/2;
   const step=now=>{
    if(startTime===null)startTime=now;
@@ -507,6 +502,6 @@ document.addEventListener('click',e=>{
    if(progress<1)requestAnimationFrame(step);
   };
   requestAnimationFrame(step);
- },1850);
+ },2350);
 },true);
 </script>\n</body></html>
