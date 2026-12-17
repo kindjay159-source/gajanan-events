@@ -505,9 +505,11 @@ try {
     event.preventDefault();
     if(hash!=='#')history.pushState(null,'',hash);
     const header=document.querySelector('header');
-    const offset=hash==='#'?0:(header?.getBoundingClientRect().height||0)+14;
+    const headerOffset=(header?.getBoundingClientRect().height||0)+14;
     const start=window.scrollY;
-    const destination=hash==='#'?0:target.getBoundingClientRect().top+start-offset;
+    // Enquiry navigation lands at the contact details + complete form, not just the section heading.
+    const enquiryForm=hash==='#contact'?document.querySelector('#contact .contact-grid'):null;
+    const destination=hash==='#'?0:(enquiryForm?enquiryForm.getBoundingClientRect().top+start-headerOffset:target.getBoundingClientRect().top+start-(hash==='#'?0:headerOffset));
     const distance=destination-start;
     if(reduceMotion||Math.abs(distance)<2){window.scrollTo(0,destination);return}
     const duration=Math.min(3200,Math.max(2200,Math.abs(distance)*1.45));
