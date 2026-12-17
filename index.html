@@ -491,11 +491,16 @@ try {
 </script>
 
 <script>
-/* Let the touch animation be visible before the original action runs */
-document.querySelector('.hero article > a.spider-button')?.addEventListener('click',e=>{
+/* Wait for the spider-web effect before scrolling from the hero CTA */
+document.addEventListener('click',e=>{
+  const link=e.target.closest('.hero article > a.spider-button');
+  if(!link)return;
   e.preventDefault();
-  const link=e.currentTarget;
+  e.stopImmediatePropagation();
   link.classList.add('web-active');
-  setTimeout(()=>{link.classList.remove('web-active');document.querySelector('#contact')?.scrollIntoView({behavior:'smooth'});},1600);
-});
+  window.setTimeout(()=>{
+    link.classList.remove('web-active');
+    document.querySelector('#contact')?.scrollIntoView({behavior:'smooth',block:'start'});
+  },1900);
+},true);
 </script>\n</body></html>
