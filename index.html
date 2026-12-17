@@ -169,6 +169,73 @@ button.btn {
   .btn,button.btn,.btn:hover,button.btn:hover { animation:none !important; transition:none !important; }
 }
 
+
+/* One consistent glass-pill treatment for every site action */
+.btn, button, .nav-links a, a[role="button"] {
+  box-sizing:border-box !important;
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  border:1px solid rgba(255,255,255,.72) !important;
+  border-radius:999px !important;
+  background:linear-gradient(135deg,rgba(255,255,255,.66),rgba(255,255,255,.24) 38%,rgba(212,170,86,.62)) !important;
+  color:#211707 !important;
+  -webkit-backdrop-filter:blur(20px) saturate(185%) !important;
+  backdrop-filter:blur(20px) saturate(185%) !important;
+  box-shadow:0 8px 24px rgba(35,24,10,.2),inset 0 1px 0 rgba(255,255,255,.95) !important;
+  transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s ease,filter .22s ease !important;
+  -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;
+}
+.btn, button, a[role="button"] {
+  min-height:48px;
+  padding:13px 24px !important;
+  font-weight:800;
+}
+.nav-links a {
+  min-height:38px;
+  padding:9px 14px !important;
+  margin-left:6px;
+  color:#fff !important;
+  background:linear-gradient(135deg,rgba(255,255,255,.2),rgba(255,255,255,.07)) !important;
+  border-color:rgba(255,255,255,.28) !important;
+}
+.btn:before, button:before, .nav-links a:before, a[role="button"]:before {
+  content:"";
+  position:absolute;
+  inset:1px 12% auto;
+  height:1px;
+  border-radius:50%;
+  background:rgba(255,255,255,.9);
+  pointer-events:none;
+}
+.btn:hover, button:hover, .nav-links a:hover, a[role="button"]:hover,
+.btn:focus-visible, button:focus-visible, .nav-links a:focus-visible, a[role="button"]:focus-visible {
+  animation:allButtonsBounce .58s ease both;
+  filter:brightness(1.08);
+  box-shadow:0 14px 30px rgba(35,24,10,.28),0 0 0 4px rgba(212,170,86,.16),inset 0 1px 0 #fff !important;
+  outline:none;
+}
+.btn:active, button:active, .nav-links a:active, a[role="button"]:active {
+  transform:scale(.92) !important;
+  filter:brightness(.96);
+}
+#sendEnquiry.btn { width:100%; margin-top:18px; }
+@keyframes allButtonsBounce {
+  0%{transform:translateY(0) scale(1)}
+  28%{transform:translateY(-7px) scale(1.045)}
+  52%{transform:translateY(1px) scale(.985)}
+  76%{transform:translateY(-3px) scale(1.015)}
+  100%{transform:translateY(0) scale(1)}
+}
+@media(max-width:700px) {
+  .btn,button,a[role="button"] { min-height:46px; padding:12px 19px !important; }
+  .nav-links a { min-height:36px; padding:8px 10px !important; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .btn,button,.nav-links a,a[role="button"] { animation:none !important; transition:none !important; }
+}
+
 </style></head><body>
 <header><div class="wrap"><nav><a class="logo" href="#"><img src="assets/gajanan-logo.webp" alt="Gajanan Events official logo"><span>GAJANAN <b>EVENTS</b></span></a><div class="nav-links"><a href="#services">Services</a><a href="#gallery">Gallery</a><a href="#about">About</a><a href="#contact">Enquiry</a></div></nav></div></header>
 <main><section class="hero"><canvas class="hero-stage" id="heroStage" aria-hidden="true"></canvas><div class="wrap"><article><div class="tag">Plan · Organize · Execute</div><h1>Every event.<br>One trusted team.</h1><p>Event manpower, security personnel, volunteers and on-ground support for festivals, celebrations and all types of events in Vadodara and beyond.</p><a class="btn" href="#contact">Send an enquiry ↗</a></article></div></section>
