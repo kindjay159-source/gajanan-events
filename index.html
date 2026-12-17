@@ -236,6 +236,59 @@ button.btn {
   .btn,button,.nav-links a,a[role="button"] { animation:none !important; transition:none !important; }
 }
 
+
+/* Final visibility + bounce pass */
+.hero article > a.btn,
+.hero article a.btn {
+  position:relative !important;
+  z-index:5 !important;
+  display:inline-flex !important;
+  visibility:visible !important;
+  opacity:1 !important;
+  min-height:56px !important;
+  padding:17px 32px !important;
+  margin-top:25px !important;
+  border:1px solid rgba(255,255,255,.96) !important;
+  border-radius:999px !important;
+  color:#241707 !important;
+  background:linear-gradient(135deg,rgba(255,255,255,.96),rgba(255,226,166,.94) 48%,rgba(222,174,83,.96)) !important;
+  -webkit-backdrop-filter:blur(18px) saturate(175%) !important;
+  backdrop-filter:blur(18px) saturate(175%) !important;
+  box-shadow:0 10px 30px rgba(0,0,0,.48),0 0 0 3px rgba(255,255,255,.16),inset 0 1px 0 #fff !important;
+  font-size:13px !important;
+  font-weight:900 !important;
+  letter-spacing:1px !important;
+  text-shadow:none !important;
+}
+.hero article > a.btn:before,
+.hero article a.btn:before {
+  content:"" !important;
+  position:absolute !important;
+  inset:2px 12% auto !important;
+  height:1px !important;
+  background:rgba(255,255,255,.98) !important;
+  pointer-events:none !important;
+}
+.btn:hover, button:hover, .nav-links a:hover, a[role="button"]:hover,
+.btn:focus-visible, button:focus-visible, .nav-links a:focus-visible, a[role="button"]:focus-visible {
+  animation:allButtonsBounce .62s cubic-bezier(.2,.75,.25,1) both !important;
+}
+@keyframes allButtonsBounce {
+  0%{transform:translateY(0) scale(1)}
+  25%{transform:translateY(-8px) scale(1.055)}
+  48%{transform:translateY(2px) scale(.98)}
+  70%{transform:translateY(-4px) scale(1.025)}
+  86%{transform:translateY(1px) scale(.995)}
+  100%{transform:translateY(0) scale(1)}
+}
+@media(max-width:700px) {
+  .hero article > a.btn,.hero article a.btn {
+    min-height:52px !important;
+    padding:15px 24px !important;
+    font-size:12px !important;
+  }
+}
+
 </style></head><body>
 <header><div class="wrap"><nav><a class="logo" href="#"><img src="assets/gajanan-logo.webp" alt="Gajanan Events official logo"><span>GAJANAN <b>EVENTS</b></span></a><div class="nav-links"><a href="#services">Services</a><a href="#gallery">Gallery</a><a href="#about">About</a><a href="#contact">Enquiry</a></div></nav></div></header>
 <main><section class="hero"><canvas class="hero-stage" id="heroStage" aria-hidden="true"></canvas><div class="wrap"><article><div class="tag">Plan · Organize · Execute</div><h1>Every event.<br>One trusted team.</h1><p>Event manpower, security personnel, volunteers and on-ground support for festivals, celebrations and all types of events in Vadodara and beyond.</p><a class="btn" href="#contact">Send an enquiry ↗</a></article></div></section>
