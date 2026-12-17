@@ -350,7 +350,7 @@ document.getElementById('sendEnquiry').addEventListener('click',()=>{
   ].join('\n');
   const waUrl='https://wa.me/918866331073?text='+encodeURIComponent(message);
   document.getElementById('status').textContent='Opening WhatsApp with your enquiry…';
-  setTimeout(()=>window.location.assign(waUrl),850);
+  setTimeout(()=>window.location.assign(waUrl),1600);
 });
 </script>
 <script type="module">
@@ -496,6 +496,6 @@ document.querySelector('.hero article > a.spider-button')?.addEventListener('cli
   e.preventDefault();
   const link=e.currentTarget;
   link.classList.add('web-active');
-  setTimeout(()=>{link.classList.remove('web-active');document.querySelector('#contact')?.scrollIntoView({behavior:'smooth'});},850);
+  setTimeout(()=>{link.classList.remove('web-active');document.querySelector('#contact')?.scrollIntoView({behavior:'smooth'});},1600);
 });
 </script>\n</body></html>
