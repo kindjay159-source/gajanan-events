@@ -166,6 +166,47 @@ try {
     const x=-3+i;
     const pillar=new THREE.Mesh(new THREE.BoxGeometry(.13,.95,.13),gold);pillar.position.set(x,.48,-1.9);stage.add(pillar);
   }
+  // Stylised 3D dancers in front of the stage
+  const dancers=[];
+  const skinMat=new THREE.MeshStandardMaterial({color:0xc98f68,roughness:.72});
+  const outfitMats=[
+    new THREE.MeshStandardMaterial({color:0xf0b83e,metalness:.2,roughness:.48}),
+    new THREE.MeshStandardMaterial({color:0xb34be8,metalness:.18,roughness:.5}),
+    new THREE.MeshStandardMaterial({color:0x28a9c7,metalness:.18,roughness:.5})
+  ];
+  const limbMat=new THREE.MeshStandardMaterial({color:0x25202b,roughness:.62});
+  const sphereGeo=new THREE.SphereGeometry(1,16,12);
+  function makeLimb(parent, length, radius, material, y){
+    const mesh=new THREE.Mesh(new THREE.CylinderGeometry(radius*.78,radius,length,10),material);
+    mesh.position.y=y-length/2; parent.add(mesh); return mesh;
+  }
+  for(let i=0;i<3;i++){
+    const dancer=new THREE.Group();
+    dancer.position.set((i-1)*2.15,.02,.55);
+    dancer.scale.setScalar(i===1?.88:.78);
+    stage.add(dancer);
+    const body=new THREE.Group(); body.position.y=1.02; dancer.add(body);
+    const torso=new THREE.Mesh(new THREE.CylinderGeometry(.23,.31,.72,14),outfitMats[i]);
+    body.add(torso);
+    const head=new THREE.Mesh(sphereGeo,skinMat);head.scale.set(.19,.22,.19);head.position.y=.57;body.add(head);
+    const hair=new THREE.Mesh(new THREE.SphereGeometry(.195,14,10,0,Math.PI*2,0,Math.PI*.58),limbMat);
+    hair.position.set(0,.66,-.015);body.add(hair);
+    const arms=[];
+    for(const side of [-1,1]){
+      const shoulder=new THREE.Group();shoulder.position.set(side*.27,.28,0);body.add(shoulder);
+      makeLimb(shoulder,.58,.085,outfitMats[i],0);
+      const hand=new THREE.Mesh(sphereGeo,skinMat);hand.scale.set(.09,.1,.09);hand.position.y=-.59;shoulder.add(hand);
+      arms.push({joint:shoulder,side});
+    }
+    const legs=[];
+    for(const side of [-1,1]){
+      const hip=new THREE.Group();hip.position.set(side*.14,-.35,0);body.add(hip);
+      makeLimb(hip,.55,.105,limbMat,0);
+      const shoe=new THREE.Mesh(new THREE.BoxGeometry(.19,.1,.3),limbMat);shoe.position.set(0,-.57,.07);hip.add(shoe);
+      legs.push({joint:hip,side});
+    }
+    dancers.push({dancer,body,arms,legs,phase:i*1.7});
+  }
   const particlesCount=420,coords=new Float32Array(particlesCount*3);
   for(let i=0;i<particlesCount;i++){coords[i*3]=(Math.random()-.5)*13;coords[i*3+1]=Math.random()*5.8-.2;coords[i*3+2]=(Math.random()-.5)*6-1;}
   const particleGeo=new THREE.BufferGeometry();particleGeo.setAttribute('position',new THREE.BufferAttribute(coords,3));
@@ -180,6 +221,14 @@ try {
   function animate(){
     raf=requestAnimationFrame(animate);const t=clock.getElapsedTime();
     beams.forEach((b)=>{b.pivot.rotation.z=Math.sin(t*.65+b.index)*.22;b.pivot.rotation.x=Math.cos(t*.5+b.index)*.12;b.light.intensity=27+Math.sin(t*2+b.index)*9;});
+    dancers.forEach((d)=>{
+      const q=t*3.1+d.phase;
+      d.dancer.position.y=.02+Math.abs(Math.sin(q*1.05))*.13;
+      d.dancer.rotation.y=Math.sin(q*.5)*.16;
+      d.body.rotation.z=Math.sin(q)*.09;
+      d.arms.forEach((a)=>{a.joint.rotation.z=a.side*(.25+Math.sin(q*1.35+a.side)*.72);a.joint.rotation.x=Math.cos(q+a.side)*.28;});
+      d.legs.forEach((l)=>{l.joint.rotation.x=Math.sin(q*1.05+l.side*Math.PI)*.55;l.joint.rotation.z=l.side*.035;});
+    });
     dust.rotation.y=t*.018;screen.material.emissiveIntensity=.65+Math.sin(t*1.8)*.2;
     renderer.render(scene,camera);
   }
