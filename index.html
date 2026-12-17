@@ -292,18 +292,6 @@ button.btn {
 
 
 
-/* Single-character hero enquiry button: Punjabi dancer only */
-.hero-enquiry-character{position:relative!important;isolation:isolate;overflow:hidden!important;padding-left:62px!important;padding-right:28px!important}
-.hero-enquiry-character .button-label{position:relative;z-index:2;white-space:nowrap}
-.hero-enquiry-character .button-character{position:absolute;z-index:3;bottom:3px;font-size:25px;line-height:1;opacity:0;pointer-events:none;filter:drop-shadow(0 2px 7px rgba(0,0,0,.55))}
-.hero-enquiry-character .button-character.dancer{left:12px;transform-origin:bottom center}
-.hero-enquiry-character.character-active .button-character.dancer{opacity:1;animation:premiumDancerIn .7s cubic-bezier(.2,.8,.2,1) both,premiumDancerMove 1.05s .7s ease-in-out 2}
-.hero-enquiry-character.character-active{box-shadow:0 0 28px rgba(212,170,86,.32),0 14px 34px rgba(20,10,35,.3),inset 0 1px 0 rgba(255,255,255,.95)!important}
-@keyframes premiumDancerIn{from{opacity:0;transform:translate(-8px,16px) scale(.72)}to{opacity:1;transform:translate(0,0) scale(1)}}
-@keyframes premiumDancerMove{0%,100%{transform:rotate(-8deg) translateY(0)}25%{transform:rotate(10deg) translateY(-5px)}50%{transform:rotate(-5deg) translateY(0)}75%{transform:rotate(9deg) translateY(-4px)}}
-@media(hover:hover){.hero-enquiry-character:hover .button-character.dancer,.hero-enquiry-character:focus-visible .button-character.dancer{opacity:1;animation:premiumDancerIn .7s ease both,premiumDancerMove 1.05s .7s ease-in-out 2}}
-@media(max-width:700px){.hero-enquiry-character{padding-left:58px!important;padding-right:20px!important}.hero-enquiry-character .button-character.dancer{left:8px}}
-@media(prefers-reduced-motion:reduce){.hero-enquiry-character .button-character{animation:none!important}.hero-enquiry-character.character-active .button-character{opacity:1}}
 </style></head><body>
 <header><div class="wrap"><nav><a class="logo" href="#"><img src="assets/gajanan-logo.webp" alt="Gajanan Events official logo"><span>GAJANAN <b>EVENTS</b></span></a><div class="nav-links"><a href="#services">Services</a><a href="#gallery">Gallery</a><a href="#about">About</a><a href="#contact">Enquiry</a></div></nav></div></header>
 <main><section class="hero"><canvas class="hero-stage" id="heroStage" aria-hidden="true"></canvas><div class="wrap"><article><div class="tag">Plan · Organize · Execute</div><h1>Every event.<br>One trusted team.</h1><p>Event manpower, security personnel, volunteers and on-ground support for festivals, celebrations and all types of events in Vadodara and beyond.</p><a class="btn" href="#contact">Send an enquiry ↗</a></article></div></section>
