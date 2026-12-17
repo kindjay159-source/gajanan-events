@@ -321,6 +321,12 @@ html{scroll-behavior:auto!important;scroll-padding-top:92px}
   .btn,button,.nav-links a,a[role="button"]{animation:none!important;transition:none!important}
   html{scroll-behavior:auto!important}
 }
+
+/* Navigation alignment: evenly spaced, compact menu links */
+nav{gap:24px}
+.nav-links{display:flex;align-items:center;justify-content:flex-end;gap:10px;white-space:nowrap}
+.nav-links a{margin:0!important;padding:9px 13px!important;letter-spacing:.7px}
+@media(max-width:700px){nav{gap:8px}.nav-links{justify-content:space-between;gap:5px}.nav-links a{margin:0!important;padding:8px 9px!important}}
 </style></head><body>
 <header><div class="wrap"><nav><a class="logo" href="#"><img src="assets/gajanan-logo.webp" alt="Gajanan Events official logo"><span>GAJANAN <b>EVENTS</b></span></a><div class="nav-links"><a href="#services">Services</a><a href="#gallery">Gallery</a><a href="#about">About</a><a href="#contact">Enquiry</a></div></nav></div></header>
 <main><section class="hero"><canvas class="hero-stage" id="heroStage" aria-hidden="true"></canvas><div class="wrap"><article><div class="tag">Plan · Organize · Execute</div><h1>Every event.<br>One trusted team.</h1><p>Event manpower, security personnel, volunteers and on-ground support for festivals, celebrations and all types of events in Vadodara and beyond.</p><a class="btn" href="#contact">Send an enquiry ↗</a></article></div></section>
@@ -456,7 +462,27 @@ try {
   scene.add(new THREE.AmbientLight(0xffffff,.85));
   const key=new THREE.PointLight(0xffd08a,55,30);key.position.set(0,7,5);scene.add(key);
   let raf=0;
-  function resize(){const w=host.clientWidth,h=host.clientHeight;camera.aspect=w/h;camera.up
+  function resize(){const w=host.clientWidth,h=host.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false);}
+  window.addEventListener('resize',resize,{passive:true});
+  const clock=new THREE.Clock();
+  function animate(){
+    raf=requestAnimationFrame(animate);const t=clock.getElapsedTime();
+    beams.forEach((b)=>{b.pivot.rotation.z=Math.sin(t*.65+b.index)*.22;b.pivot.rotation.x=Math.cos(t*.5+b.index)*.12;b.light.intensity=27+Math.sin(t*2+b.index)*9;});
+    dancers.forEach((d)=>{
+      const q=t*3.1+d.phase;
+      d.dancer.position.y=.02+Math.abs(Math.sin(q*1.05))*.13;
+      d.dancer.rotation.y=Math.sin(q*.5)*.16;
+      d.body.rotation.z=Math.sin(q)*.09;
+      d.arms.forEach((a)=>{a.joint.rotation.z=a.side*(.25+Math.sin(q*1.35+a.side)*.72);a.joint.rotation.x=Math.cos(q+a.side)*.28;});
+      d.legs.forEach((l)=>{l.joint.rotation.x=Math.sin(q*1.05+l.side*Math.PI)*.55;l.joint.rotation.z=l.side*.035;});
+    });
+    dust.rotation.y=t*.018;screen.material.emissiveIntensity=.65+Math.sin(t*1.8)*.2;
+    renderer.render(scene,camera);
+  }
+  animate();
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(raf);raf=0;}else if(!raf)animate();});
+} catch(e) { /* Existing hero photo remains as a graceful fallback if WebGL/CDN is unavailable. */ }
+</script>
 <script>
 (()=> {
   const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -506,27 +532,6 @@ try {
     requestAnimationFrame(frame);
   },true);
 })();
-</script>
-dateProjectionMatrix();renderer.setSize(w,h,false);}
-  window.addEventListener('resize',resize,{passive:true});
-  const clock=new THREE.Clock();
-  function animate(){
-    raf=requestAnimationFrame(animate);const t=clock.getElapsedTime();
-    beams.forEach((b)=>{b.pivot.rotation.z=Math.sin(t*.65+b.index)*.22;b.pivot.rotation.x=Math.cos(t*.5+b.index)*.12;b.light.intensity=27+Math.sin(t*2+b.index)*9;});
-    dancers.forEach((d)=>{
-      const q=t*3.1+d.phase;
-      d.dancer.position.y=.02+Math.abs(Math.sin(q*1.05))*.13;
-      d.dancer.rotation.y=Math.sin(q*.5)*.16;
-      d.body.rotation.z=Math.sin(q)*.09;
-      d.arms.forEach((a)=>{a.joint.rotation.z=a.side*(.25+Math.sin(q*1.35+a.side)*.72);a.joint.rotation.x=Math.cos(q+a.side)*.28;});
-      d.legs.forEach((l)=>{l.joint.rotation.x=Math.sin(q*1.05+l.side*Math.PI)*.55;l.joint.rotation.z=l.side*.035;});
-    });
-    dust.rotation.y=t*.018;screen.material.emissiveIntensity=.65+Math.sin(t*1.8)*.2;
-    renderer.render(scene,camera);
-  }
-  animate();
-  document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(raf);raf=0;}else if(!raf)animate();});
-} catch(e) { /* Existing hero photo remains as a graceful fallback if WebGL/CDN is unavailable. */ }
 </script>
 
 \n</body></html>
