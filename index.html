@@ -371,7 +371,7 @@ nav{position:relative}
 }
 @media(prefers-reduced-motion:reduce){.nav-links,.menu-toggle{transition:none!important}}
 
-/* Community links: match the main site buttons in colour, glass finish and bounce */
+/* Community buttons: use the same brighter cream-and-gold colour as the main CTA */
 .community .community-actions .community-btn {
   display:inline-flex !important;
   align-items:center !important;
@@ -379,35 +379,35 @@ nav{position:relative}
   min-height:48px !important;
   padding:13px 24px !important;
   margin:0 !important;
-  border:1px solid rgba(255,255,255,.72) !important;
+  border:1px solid rgba(255,255,255,.96) !important;
   border-radius:999px !important;
-  color:#211707 !important;
-  background:linear-gradient(135deg,rgba(255,255,255,.66),rgba(255,255,255,.24) 38%,rgba(212,170,86,.62)) !important;
-  -webkit-backdrop-filter:blur(20px) saturate(185%) !important;
-  backdrop-filter:blur(20px) saturate(185%) !important;
-  box-shadow:0 8px 24px rgba(35,24,10,.2),inset 0 1px 0 rgba(255,255,255,.95) !important;
-  font-weight:800 !important;
+  color:#241707 !important;
+  background:linear-gradient(135deg,rgba(255,255,255,.96),rgba(255,226,166,.94) 48%,rgba(222,174,83,.96)) !important;
+  -webkit-backdrop-filter:blur(18px) saturate(175%) !important;
+  backdrop-filter:blur(18px) saturate(175%) !important;
+  box-shadow:0 10px 30px rgba(0,0,0,.28),0 0 0 3px rgba(255,255,255,.12),inset 0 1px 0 #fff !important;
+  font-weight:900 !important;
   letter-spacing:.8px !important;
   position:relative !important;
   overflow:hidden !important;
-  transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s ease,filter .22s ease !important;
+  transition:transform .28s cubic-bezier(.2,.75,.25,1),box-shadow .28s ease,filter .28s ease !important;
   -webkit-tap-highlight-color:transparent;
   touch-action:manipulation;
 }
 .community .community-actions .community-btn:before {
   content:"";
   position:absolute;
-  inset:1px 12% auto;
+  inset:2px 12% auto;
   height:1px;
   border-radius:50%;
-  background:rgba(255,255,255,.9);
+  background:rgba(255,255,255,.98);
   pointer-events:none;
 }
 .community .community-actions .community-btn:hover,
 .community .community-actions .community-btn:focus-visible {
-  animation:allButtonsBounce .58s ease both !important;
-  filter:brightness(1.08);
-  box-shadow:0 14px 30px rgba(35,24,10,.28),0 0 0 4px rgba(212,170,86,.16),inset 0 1px 0 #fff !important;
+  animation:allButtonsBounce .62s cubic-bezier(.2,.75,.25,1) both !important;
+  filter:brightness(1.06);
+  box-shadow:0 14px 34px rgba(0,0,0,.34),0 0 0 4px rgba(212,170,86,.2),inset 0 1px 0 #fff !important;
   outline:none;
 }
 .community .community-actions .community-btn:active {
