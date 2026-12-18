@@ -693,6 +693,32 @@ header nav{position:relative!important}
 }
 @media(prefers-reduced-motion:reduce){.nav-links.menu-open{animation:none!important}.menu-toggle,.nav-links a{transition:none!important}}
 
+
+/* FIX: remove inherited button shine-line from numbered menu labels */
+.nav-links a{position:relative!important;overflow:hidden!important}
+.nav-links a:before{
+  content:"0" counter(menuitem)!important;
+  position:absolute!important;left:14px!important;right:auto!important;top:50%!important;bottom:auto!important;
+  inset:auto auto auto 14px!important;
+  width:auto!important;height:auto!important;min-height:0!important;
+  border:0!important;border-radius:0!important;
+  background:none!important;box-shadow:none!important;
+  transform:translateY(-50%)!important;
+  color:#b78d4d!important;font:600 10px/1 Arial,sans-serif!important;
+  letter-spacing:1px!important;pointer-events:none!important;
+}
+.nav-links a:after{
+  content:"↗"!important;position:absolute!important;
+  left:auto!important;right:14px!important;top:50%!important;bottom:auto!important;
+  inset:auto 14px auto auto!important;
+  width:auto!important;height:auto!important;
+  border:0!important;border-radius:0!important;background:none!important;
+  box-shadow:none!important;transform:translateY(-50%)!important;
+}
+.nav-links a:hover:after,.nav-links a:focus-visible:after{
+  color:#e2bd73!important;transform:translate(2px,-50%)!important;
+}
+
 </style></head><body>
 <header><div class="wrap"><nav><a class="logo" href="#"><img src="assets/gajanan-logo.webp" alt="Gajanan Events official logo"><span>GAJANAN <b>EVENTS</b></span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="siteMenu"><span aria-hidden="true">☰</span> MENU</button><div class="nav-links" id="siteMenu"><a href="#">Home</a><a href="#services">Services</a><a href="#gallery">Gallery</a><a href="#about">About</a><a href="#community">Join Our Team</a><a href="#contact">Enquiry</a></div></nav></div></header>
 <main><section class="hero"><canvas class="hero-stage" id="heroStage" aria-hidden="true"></canvas><div class="wrap"><article><div class="tag">Plan · Organize · Execute</div><h1>Every event.<br>One trusted team.</h1><p>Event manpower, security personnel, volunteers and on-ground support for festivals, celebrations and all types of events in Vadodara and beyond.</p><a class="btn" href="#contact">Send an enquiry ↗</a></article></div></section>
