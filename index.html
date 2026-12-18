@@ -429,6 +429,45 @@ nav{position:relative}
     transition:none !important;
   }
 }
+
+/* Dropdown menu options: match the cream-and-gold main CTA */
+.nav-links a,
+.nav-links a:visited {
+  display:flex !important;
+  align-items:center !important;
+  justify-content:flex-start !important;
+  min-height:54px !important;
+  padding:14px 24px !important;
+  border:1px solid rgba(255,255,255,.96) !important;
+  border-radius:999px !important;
+  color:#241707 !important;
+  background:linear-gradient(135deg,rgba(255,255,255,.96),rgba(255,226,166,.94) 48%,rgba(222,174,83,.96)) !important;
+  box-shadow:0 8px 22px rgba(0,0,0,.22),inset 0 1px 0 #fff !important;
+  font-weight:800 !important;
+  letter-spacing:.8px !important;
+  text-decoration:none !important;
+  transition:transform .28s cubic-bezier(.2,.75,.25,1),box-shadow .28s ease,filter .28s ease !important;
+  -webkit-tap-highlight-color:transparent;
+}
+.nav-links a:hover,
+.nav-links a:focus-visible {
+  background:linear-gradient(135deg,#fff,#ffe2a6 48%,#deae53) !important;
+  border-color:#fff !important;
+  color:#241707 !important;
+  animation:allButtonsBounce .62s cubic-bezier(.2,.75,.25,1) both !important;
+  filter:brightness(1.06);
+  box-shadow:0 12px 28px rgba(0,0,0,.3),0 0 0 4px rgba(212,170,86,.2),inset 0 1px 0 #fff !important;
+  outline:none !important;
+}
+.nav-links a:active {
+  transform:scale(.94) !important;
+  filter:brightness(.96);
+  background:linear-gradient(135deg,#fff,#ffe2a6 48%,#deae53) !important;
+}
+@media(prefers-reduced-motion:reduce) {
+  .nav-links a,.nav-links a:hover { animation:none !important; transition:none !important; }
+}
+
 </style></head><body>
 <header><div class="wrap"><nav><a class="logo" href="#"><img src="assets/gajanan-logo.webp" alt="Gajanan Events official logo"><span>GAJANAN <b>EVENTS</b></span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="siteMenu"><span aria-hidden="true">☰</span> MENU</button><div class="nav-links" id="siteMenu"><a href="#">Home</a><a href="#services">Services</a><a href="#gallery">Gallery</a><a href="#about">About</a><a href="#community">Join Our Team</a><a href="#contact">Enquiry</a></div></nav></div></header>
 <main><section class="hero"><canvas class="hero-stage" id="heroStage" aria-hidden="true"></canvas><div class="wrap"><article><div class="tag">Plan · Organize · Execute</div><h1>Every event.<br>One trusted team.</h1><p>Event manpower, security personnel, volunteers and on-ground support for festivals, celebrations and all types of events in Vadodara and beyond.</p><a class="btn" href="#contact">Send an enquiry ↗</a></article></div></section>
