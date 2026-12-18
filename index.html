@@ -468,6 +468,114 @@ nav{position:relative}
   .nav-links a,.nav-links a:hover { animation:none !important; transition:none !important; }
 }
 
+
+/* CINEMATIC THREE.JS-INSPIRED PROFESSIONAL FINISH — preserves existing layout and stage */
+:root{
+  --gold:#d9b36a;
+  --gold-deep:#a9792d;
+  --cream:#fbf7ef;
+  --ink:#17120d;
+}
+body{background:var(--cream);-webkit-font-smoothing:antialiased}
+header{
+  background:rgba(15,12,10,.88)!important;
+  border-bottom:1px solid rgba(217,179,106,.18);
+  box-shadow:0 10px 34px rgba(0,0,0,.16);
+  -webkit-backdrop-filter:blur(18px) saturate(145%);
+  backdrop-filter:blur(18px) saturate(145%);
+}
+.logo{letter-spacing:1.8px}
+.logo img{box-shadow:0 0 0 1px rgba(217,179,106,.28),0 5px 18px rgba(0,0,0,.2)}
+.hero{
+  background-color:#100d0b;
+  background-image:linear-gradient(90deg,rgba(8,7,8,.92),rgba(8,7,8,.62) 43%,rgba(8,7,8,.18) 100%),url('https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=2000&q=85');
+}
+.hero:after{
+  content:"";position:absolute;inset:auto 0 0;height:150px;z-index:1;pointer-events:none;
+  background:linear-gradient(0deg,rgba(10,8,8,.34),transparent);
+}
+.hero article .tag{letter-spacing:4.5px;color:#f0c879}
+.hero h1{
+  max-width:760px;
+  font-size:clamp(50px,7.4vw,88px);
+  letter-spacing:-1.8px;
+  line-height:.99;
+  text-wrap:balance;
+}
+.hero p{max-width:540px;font-size:clamp(15px,1.35vw,17px);line-height:1.85;color:#f4eadb}
+.section{padding:clamp(76px,8vw,108px) 0}
+.section .tag{letter-spacing:3.5px}
+.section h2{letter-spacing:-.7px;text-wrap:balance}
+.muted{line-height:1.85}
+.cards{gap:18px}
+.card{
+  position:relative;overflow:hidden;
+  min-height:218px;
+  padding:30px;
+  border:1px solid rgba(169,121,45,.14);
+  border-top:2px solid var(--gold);
+  border-radius:18px;
+  background:linear-gradient(145deg,#fff 0%,#fffdf8 70%,#f8f0e2 100%);
+  box-shadow:0 12px 34px rgba(35,24,10,.055);
+  transition:transform .35s cubic-bezier(.2,.75,.25,1),box-shadow .35s,border-color .35s;
+}
+.card:after{
+  content:"";position:absolute;right:-45px;top:-55px;width:130px;height:130px;border-radius:50%;
+  background:radial-gradient(circle,rgba(217,179,106,.16),transparent 70%);pointer-events:none;
+}
+.card:hover{
+  transform:translateY(-8px);
+  border-color:rgba(169,121,45,.36);
+  box-shadow:0 22px 48px rgba(35,24,10,.11);
+}
+.card .tag{font-size:11px;letter-spacing:2px}
+.card h3{font-size:25px;letter-spacing:-.3px}
+.card p{line-height:1.8}
+.gallery-grid{gap:18px}
+.gallery-grid figure{
+  position:relative;border-radius:17px;overflow:hidden;
+  background:#17120d;
+  box-shadow:0 14px 34px rgba(25,17,8,.11);
+  transform:translateZ(0);
+}
+.gallery-grid img{height:clamp(210px,23vw,285px);filter:saturate(.9);transition:transform .65s cubic-bezier(.2,.75,.25,1),filter .65s}
+.gallery-grid figure:hover img{transform:scale(1.055);filter:saturate(1.12) brightness(1.04)}
+.gallery-grid figcaption{
+  position:relative;padding:17px 18px;
+  color:#21180e;background:linear-gradient(110deg,#fffdf8,#f4ead8);
+  font-size:17px;
+}
+.about{background:radial-gradient(ellipse at 85% 15%,rgba(217,179,106,.13),transparent 34%),#17120f}
+.about-grid{
+  border-color:rgba(217,179,106,.25);
+  border-radius:24px;
+  background:linear-gradient(135deg,rgba(255,255,255,.105),rgba(255,255,255,.035) 58%,rgba(217,179,106,.09));
+}
+.about img{border:1px solid rgba(217,179,106,.55);border-radius:15px;box-shadow:0 18px 45px rgba(0,0,0,.24)}
+.community{
+  background:radial-gradient(ellipse at 50% 0%,rgba(217,179,106,.18),transparent 52%),linear-gradient(135deg,#17120f,#302216 70%,#1a1511);
+}
+.community-handle{color:#e5c17d;letter-spacing:1.5px;font-size:13px}
+.contact{background:linear-gradient(135deg,#f2e9da,#fbf7ef 55%,#eee0c9)}
+.contact-grid{align-items:start}
+.contact-grid>div h3{font:clamp(25px,3vw,32px)/1.2 Georgia,serif;letter-spacing:-.4px}
+.contact form{border-color:rgba(255,255,255,.92);box-shadow:0 25px 65px rgba(53,35,12,.16),0 0 0 1px rgba(212,170,86,.22),inset 0 1px 0 rgba(255,255,255,.95)}
+footer{border-top:1px solid rgba(217,179,106,.2);letter-spacing:1.3px}
+.menu-toggle{box-shadow:0 6px 20px rgba(0,0,0,.2)}
+@media(max-width:700px){
+  .hero h1{font-size:clamp(44px,12vw,62px);letter-spacing:-1.1px}
+  .hero p{max-width:100%;font-size:15px}
+  .section{padding:70px 0}
+  .cards{gap:14px}
+  .card{min-height:0;padding:25px;border-radius:16px}
+  .gallery-grid{gap:15px}
+  .gallery-grid img{height:230px}
+  .about-grid{gap:25px}
+}
+@media(prefers-reduced-motion:reduce){
+  .card,.gallery-grid img{transition:none!important}
+}
+
 </style></head><body>
 <header><div class="wrap"><nav><a class="logo" href="#"><img src="assets/gajanan-logo.webp" alt="Gajanan Events official logo"><span>GAJANAN <b>EVENTS</b></span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="siteMenu"><span aria-hidden="true">☰</span> MENU</button><div class="nav-links" id="siteMenu"><a href="#">Home</a><a href="#services">Services</a><a href="#gallery">Gallery</a><a href="#about">About</a><a href="#community">Join Our Team</a><a href="#contact">Enquiry</a></div></nav></div></header>
 <main><section class="hero"><canvas class="hero-stage" id="heroStage" aria-hidden="true"></canvas><div class="wrap"><article><div class="tag">Plan · Organize · Execute</div><h1>Every event.<br>One trusted team.</h1><p>Event manpower, security personnel, volunteers and on-ground support for festivals, celebrations and all types of events in Vadodara and beyond.</p><a class="btn" href="#contact">Send an enquiry ↗</a></article></div></section>
