@@ -616,6 +616,83 @@ footer{background:#15110f!important;color:#ead8b5!important}
   .gallery-grid figure{border-radius:17px!important}
 }
 
+
+/* REFINED NAVIGATION — compact editorial dropdown, not oversized pill buttons */
+header{z-index:100!important}
+header nav{position:relative!important}
+.menu-toggle{
+  min-height:46px!important;padding:10px 17px!important;gap:11px!important;
+  border:1px solid rgba(231,199,137,.72)!important;border-radius:14px!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(205,157,78,.13))!important;
+  color:#fff8e9!important;letter-spacing:2px!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 8px 22px rgba(0,0,0,.22)!important;
+  transition:background .25s ease,border-color .25s ease,transform .25s ease!important;
+}
+.menu-toggle span{font-size:21px!important}
+.menu-toggle:hover,.menu-toggle[aria-expanded="true"]{
+  background:linear-gradient(135deg,#5a4527,#211a12)!important;
+  border-color:#f0d49d!important;transform:translateY(-1px);
+}
+.nav-links,
+.nav-links.menu-open{
+  position:absolute!important;top:calc(100% + 14px)!important;right:0!important;
+  z-index:120!important;width:min(350px,calc(100vw - 30px))!important;
+  padding:17px!important;gap:4px!important;align-items:stretch!important;
+  border:1px solid rgba(226,189,115,.5)!important;border-radius:19px!important;
+  background:linear-gradient(145deg,rgba(24,20,17,.985),rgba(10,10,12,.985))!important;
+  box-shadow:0 24px 65px rgba(0,0,0,.58),inset 0 1px 0 rgba(255,255,255,.08)!important;
+  -webkit-backdrop-filter:blur(24px) saturate(140%)!important;
+  backdrop-filter:blur(24px) saturate(140%)!important;
+  counter-reset:menuitem;
+}
+.nav-links:not(.menu-open){display:none!important}
+.nav-links.menu-open{display:flex!important;animation:geMenuReveal .28s cubic-bezier(.2,.75,.25,1) both}
+.nav-links:before{
+  content:"EXPLORE GAJANAN";
+  display:block;padding:5px 10px 13px;margin:0 0 5px;
+  color:#dcb873;font:700 10px/1.2 Arial,sans-serif;letter-spacing:3px;
+  border-bottom:1px solid rgba(226,189,115,.25);
+}
+.nav-links a,
+.nav-links a:link,
+.nav-links a:visited{
+  counter-increment:menuitem;
+  display:flex!important;align-items:center!important;justify-content:flex-start!important;
+  position:relative;width:100%!important;min-height:49px!important;
+  margin:0!important;padding:11px 13px 11px 48px!important;
+  border:1px solid transparent!important;border-radius:11px!important;
+  background:transparent!important;color:#f5eee2!important;
+  font:700 12px/1.3 Arial,sans-serif!important;letter-spacing:1.5px!important;
+  text-transform:uppercase!important;text-decoration:none!important;
+  box-shadow:none!important;transform:none!important;
+  transition:background .2s ease,color .2s ease,border-color .2s ease,padding .2s ease!important;
+}
+.nav-links a:before{
+  content:"0" counter(menuitem);
+  position:absolute;left:14px;top:50%;transform:translateY(-50%);
+  color:#b78d4d;font:600 10px/1 Arial,sans-serif;letter-spacing:1px;
+}
+.nav-links a:after{
+  content:"↗";position:absolute;right:14px;top:50%;transform:translateY(-50%);
+  color:rgba(226,189,115,0);font-size:15px;transition:color .2s ease,transform .2s ease;
+}
+.nav-links a:hover,.nav-links a:focus-visible{
+  padding-left:53px!important;
+  color:#f2d49b!important;
+  border-color:rgba(226,189,115,.22)!important;
+  background:linear-gradient(90deg,rgba(226,189,115,.16),rgba(226,189,115,.035))!important;
+  outline:none!important;
+}
+.nav-links a:hover:after,.nav-links a:focus-visible:after{color:#e2bd73;transform:translate(2px,-50%)}
+@keyframes geMenuReveal{from{opacity:0;transform:translateY(-8px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:700px){
+  .menu-toggle{min-height:44px!important;padding:9px 13px!important;border-radius:13px!important;font-size:10px!important}
+  .nav-links,.nav-links.menu-open{top:calc(100% + 11px)!important;width:min(340px,calc(100vw - 28px))!important;padding:14px!important;border-radius:17px!important}
+  .nav-links a,.nav-links a:link,.nav-links a:visited{min-height:48px!important;padding:10px 12px 10px 46px!important;font-size:11px!important}
+  .nav-links a:hover,.nav-links a:focus-visible{padding-left:50px!important}
+}
+@media(prefers-reduced-motion:reduce){.nav-links.menu-open{animation:none!important}.menu-toggle,.nav-links a{transition:none!important}}
+
 </style></head><body>
 <header><div class="wrap"><nav><a class="logo" href="#"><img src="assets/gajanan-logo.webp" alt="Gajanan Events official logo"><span>GAJANAN <b>EVENTS</b></span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="siteMenu"><span aria-hidden="true">☰</span> MENU</button><div class="nav-links" id="siteMenu"><a href="#">Home</a><a href="#services">Services</a><a href="#gallery">Gallery</a><a href="#about">About</a><a href="#community">Join Our Team</a><a href="#contact">Enquiry</a></div></nav></div></header>
 <main><section class="hero"><canvas class="hero-stage" id="heroStage" aria-hidden="true"></canvas><div class="wrap"><article><div class="tag">Plan · Organize · Execute</div><h1>Every event.<br>One trusted team.</h1><p>Event manpower, security personnel, volunteers and on-ground support for festivals, celebrations and all types of events in Vadodara and beyond.</p><a class="btn" href="#contact">Send an enquiry ↗</a></article></div></section>
