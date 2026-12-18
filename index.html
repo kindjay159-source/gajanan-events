@@ -576,6 +576,46 @@ footer{border-top:1px solid rgba(217,179,106,.2);letter-spacing:1.3px}
   .card,.gallery-grid img{transition:none!important}
 }
 
+
+/* HIGH-VISIBILITY PREMIUM DESIGN UPDATE — preserve all existing sections and 3D stage */
+:root{--ge-gold:#e2bd73;--ge-ink:#15110f;--ge-paper:#f8f3e9}
+body{background:var(--ge-paper)}
+header{background:rgba(12,11,12,.96)!important;border-bottom:1px solid rgba(226,189,115,.55)!important;box-shadow:0 9px 32px rgba(0,0,0,.32)!important}
+.logo{gap:13px!important;font-size:clamp(14px,1.3vw,19px)!important;letter-spacing:2.4px!important}
+.logo img{width:76px!important;height:62px!important;border-radius:12px!important;border:1px solid rgba(226,189,115,.8)!important;box-shadow:0 0 0 4px rgba(226,189,115,.09),0 8px 22px rgba(0,0,0,.35)!important}
+.menu-toggle{border:1px solid rgba(255,231,183,.85)!important;background:linear-gradient(135deg,#4b4030,#17130f)!important;box-shadow:0 0 0 3px rgba(226,189,115,.12),0 9px 24px rgba(0,0,0,.35)!important}
+.hero{background-color:#100d0c!important}
+.hero article{max-width:650px!important}
+.hero article .tag{display:inline-block;color:#f3d28f!important;border-bottom:1px solid rgba(243,210,143,.65);padding-bottom:10px;letter-spacing:5px!important}
+.hero h1{font-size:clamp(52px,7.8vw,94px)!important;line-height:.98!important;letter-spacing:-2.2px!important;text-shadow:0 4px 22px rgba(0,0,0,.72)!important}
+.hero p{font-size:clamp(16px,1.5vw,19px)!important;line-height:1.9!important;color:#fff8ed!important;max-width:590px!important}
+.hero article>a.btn{border:1px solid #fff0cf!important;background:linear-gradient(115deg,#fff8e8 0%,#e8c47e 55%,#b98532 100%)!important;color:#241707!important;box-shadow:0 12px 32px rgba(0,0,0,.36),inset 0 1px 0 #fff!important}
+.section{position:relative}
+.section .tag{color:#a77932!important;font-weight:900;letter-spacing:4px!important}
+.section h2{font-size:clamp(36px,4.5vw,54px)!important;line-height:1.08!important}
+.cards{gap:22px!important}
+.card{border:1px solid rgba(169,121,45,.25)!important;border-top:3px solid #c99a4e!important;border-radius:20px!important;background:linear-gradient(145deg,#fff 0%,#fffaf0 62%,#f0e2c9 100%)!important;box-shadow:0 15px 38px rgba(48,32,12,.10)!important}
+.card h3{color:#241a10!important}
+.gallery-grid figure{border:1px solid rgba(201,154,78,.55)!important;border-radius:20px!important;box-shadow:0 18px 42px rgba(0,0,0,.18)!important}
+.gallery-grid figcaption{font-weight:700!important;letter-spacing:.3px}
+.about,.community{border-top:1px solid rgba(226,189,115,.38);border-bottom:1px solid rgba(226,189,115,.25)}
+.contact{background:linear-gradient(135deg,#e9ddc8 0%,#fffaf1 48%,#e8d7b9 100%)!important}
+.contact form{border:1px solid rgba(201,154,78,.55)!important;border-radius:24px!important}
+footer{background:#15110f!important;color:#ead8b5!important}
+@media(max-width:700px){
+  .logo{gap:8px!important;font-size:13px!important;letter-spacing:1.6px!important}
+  .logo img{width:58px!important;height:52px!important}
+  .hero{min-height:790px!important;padding:115px 0 76px!important}
+  .hero article{max-width:100%!important;padding:16px 0!important}
+  .hero h1{font-size:clamp(47px,11.7vw,64px)!important;line-height:1.02!important;letter-spacing:-1.4px!important}
+  .hero p{font-size:16px!important;line-height:1.8!important}
+  .hero article .tag{font-size:11px!important;letter-spacing:3px!important}
+  .section{padding:78px 0!important}
+  .section h2{font-size:38px!important}
+  .card{padding:26px 23px!important;border-radius:18px!important}
+  .gallery-grid figure{border-radius:17px!important}
+}
+
 </style></head><body>
 <header><div class="wrap"><nav><a class="logo" href="#"><img src="assets/gajanan-logo.webp" alt="Gajanan Events official logo"><span>GAJANAN <b>EVENTS</b></span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="siteMenu"><span aria-hidden="true">☰</span> MENU</button><div class="nav-links" id="siteMenu"><a href="#">Home</a><a href="#services">Services</a><a href="#gallery">Gallery</a><a href="#about">About</a><a href="#community">Join Our Team</a><a href="#contact">Enquiry</a></div></nav></div></header>
 <main><section class="hero"><canvas class="hero-stage" id="heroStage" aria-hidden="true"></canvas><div class="wrap"><article><div class="tag">Plan · Organize · Execute</div><h1>Every event.<br>One trusted team.</h1><p>Event manpower, security personnel, volunteers and on-ground support for festivals, celebrations and all types of events in Vadodara and beyond.</p><a class="btn" href="#contact">Send an enquiry ↗</a></article></div></section>
