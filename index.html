@@ -351,16 +351,50 @@ html{scroll-behavior:auto!important;scroll-padding-top:92px}
   text-decoration:underline;
 }
 
+
+/* Compact dropdown navigation menu */
+nav{position:relative}
+.menu-toggle{display:inline-flex!important;align-items:center;justify-content:center;gap:9px;width:auto!important;min-height:42px;padding:10px 17px!important;border:1px solid rgba(255,255,255,.35)!important;border-radius:999px!important;color:#fff!important;background:linear-gradient(135deg,rgba(255,255,255,.2),rgba(212,170,86,.2))!important;font-size:11px;font-weight:800;letter-spacing:1px;cursor:pointer}
+.menu-toggle span{font-size:17px;line-height:1}
+.nav-links{position:absolute;top:calc(100% + 9px);right:0;z-index:20;display:none;flex-direction:column;align-items:stretch;gap:5px;width:min(280px,88vw);padding:12px;border:1px solid rgba(255,255,255,.22);border-radius:20px;background:rgba(21,17,13,.96);box-shadow:0 18px 45px rgba(0,0,0,.34);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px)}
+.nav-links.menu-open{display:flex}
+.nav-links a{display:flex!important;justify-content:flex-start!important;width:100%;min-height:42px;margin:0!important;padding:11px 15px!important;color:#fff!important;background:rgba(255,255,255,.07)!important;border:1px solid rgba(255,255,255,.1)!important}
+.nav-links a:hover,.nav-links a:focus-visible{background:rgba(212,170,86,.2)!important;color:#ffe2a3!important}
+.community{background:linear-gradient(135deg,#21180f,#392818);color:#fff}
+.community .muted{color:#e5d8c5}
+.community .community-btn{margin-top:26px}
+@media(max-width:700px){
+  nav{height:76px!important;min-height:76px!important;flex-wrap:nowrap!important;padding:8px 0!important;gap:10px!important}
+  .nav-links{width:min(280px,88vw)!important;overflow:visible!important;white-space:normal!important;padding:12px!important}
+  .nav-links a{font-size:11px!important;letter-spacing:.8px!important;flex:0 0 auto!important}
+  .menu-toggle{min-height:40px!important;padding:9px 13px!important;font-size:10px!important}
+}
+@media(prefers-reduced-motion:reduce){.nav-links,.menu-toggle{transition:none!important}}
 </style></head><body>
-<header><div class="wrap"><nav><a class="logo" href="#"><img src="assets/gajanan-logo.webp" alt="Gajanan Events official logo"><span>GAJANAN <b>EVENTS</b></span></a><div class="nav-links"><a href="#services">Services</a><a href="#gallery">Gallery</a><a href="#about">About</a><a href="#contact">Enquiry</a></div></nav></div></header>
+<header><div class="wrap"><nav><a class="logo" href="#"><img src="assets/gajanan-logo.webp" alt="Gajanan Events official logo"><span>GAJANAN <b>EVENTS</b></span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="siteMenu"><span aria-hidden="true">☰</span> MENU</button><div class="nav-links" id="siteMenu"><a href="#">Home</a><a href="#services">Services</a><a href="#gallery">Gallery</a><a href="#about">About</a><a href="#community">Join Our Team</a><a href="#contact">Enquiry</a></div></nav></div></header>
 <main><section class="hero"><canvas class="hero-stage" id="heroStage" aria-hidden="true"></canvas><div class="wrap"><article><div class="tag">Plan · Organize · Execute</div><h1>Every event.<br>One trusted team.</h1><p>Event manpower, security personnel, volunteers and on-ground support for festivals, celebrations and all types of events in Vadodara and beyond.</p><a class="btn" href="#contact">Send an enquiry ↗</a></article></div></section>
 <section class="section" id="services"><div class="wrap center reveal"><div class="tag">What we do</div><h2>Complete event & manpower support</h2><p class="muted">Dependable teams and practical support for organisers and celebrations of every kind.</p><div class="cards">
 <div class="card"><div class="tag">01</div><h3>Manpower</h3><p>Event staff for setup, guest assistance, operations, coordination and on-site support.</p></div><div class="card"><div class="tag">02</div><h3>Security</h3><p>Security personnel and entry-management support for a safe, orderly event environment.</p></div><div class="card"><div class="tag">03</div><h3>Volunteers</h3><p>Teams for registration, guest guidance, crowd assistance and event activities.</p></div><div class="card"><div class="tag">04</div><h3>Festivals & Celebrations</h3><p>Support for cultural programmes, festivals, public gatherings and community events.</p></div><div class="card"><div class="tag">05</div><h3>All Types of Events</h3><p>Social, public, entertainment, educational and corporate event support.</p></div><div class="card"><div class="tag">06</div><h3>Other Event Services</h3><p>Share your special requirements and our team will discuss suitable support.</p></div></div></div></section>
 <section class="section" id="gallery"><div class="wrap center reveal"><div class="tag">Moments that matter</div><h2>Events, energy & experiences</h2><p class="muted">A glimpse of the celebrations and live-event environments we help bring together.</p><div class="gallery-grid"><figure><img loading="lazy" src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=900&q=85" alt="Celebration venue and event arrangements"><figcaption>Celebrations & Event Arrangements</figcaption></figure><figure><img loading="lazy" src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=900&q=85" alt="Live music event with stage lighting"><figcaption>Live Shows & Entertainment</figcaption></figure><figure><img loading="lazy" src="https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=900&q=85" alt="Festival crowd and event atmosphere"><figcaption>Festivals & Public Gatherings</figcaption></figure><figure><img loading="lazy" src="https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=900&q=85" alt="Corporate event and team coordination"><figcaption>Corporate & Community Events</figcaption></figure></div></div></section>
 <section class="section about" id="about"><div class="wrap about-grid reveal"><img loading="lazy" src="https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=1000&q=85" alt="Event team coordinating a conference"><div><div class="tag">About Gajanan Events</div><h2>Plan. Organize. Execute.</h2><p>Based in Vadodara, Gujarat, Gajanan Events supports organisers with manpower, security, volunteers and other event-related services. From festivals and celebrations to all types of events, our focus is dependable on-ground support.</p><p><b>Contact person:</b> Manthan</p></div></div></section>
+<section class="section community" id="community"><div class="wrap center reveal"><div class="tag">Be part of the energy</div><h2>Join Our Community</h2><p class="muted">Stay connected with Gajanan Events. Join our official WhatsApp channel for updates, event opportunities and announcements from our team.</p><a class="btn community-btn" href="https://whatsapp.com/channel/0029Vb8elkP3wtb9wTcIcQ0D" target="_blank" rel="noopener">Join Our WhatsApp Channel ↗</a></div></section>
 <section class="section contact" id="contact"><div class="wrap"><div class="center"><div class="tag">Get in touch</div><h2>Tell us about your event</h2><p class="muted">Fill in your details. WhatsApp will open with your enquiry ready to send.</p></div><div class="contact-grid"><div><h3>Let's arrange your event team.</h3><p>Call or WhatsApp us for manpower, security, volunteers, festivals and other event requirements.</p><p><b>Manthan</b><br><a href="tel:+918866331073">+91 88663 31073</a><br><a class="btn" href="https://wa.me/918866331073" target="_blank" rel="noopener">Chat directly on WhatsApp ↗</a></p><p><b>Address</b><br>Vadodara, Gujarat, India</p></div>
 <form id="form"><div class="grid"><div><label for="name">Your name *</label><input id="name" required></div><div><label for="phone">Your number *</label><input id="phone" type="tel" required></div><div><label for="age">Age *</label><input id="age" type="number" min="1" max="120" required></div><div><label for="email">Email (optional)</label><input id="email" type="email"></div><div class="full"><label for="city">City *</label><input id="city" required></div><div class="full"><label for="service">Service required *</label><select id="service" required><option value="">Select</option><option>Manpower</option><option>Security</option><option>Volunteers</option><option>Festival / celebration</option><option>All types of events</option><option>Other event services</option></select></div><div class="full"><label for="details">Event details (optional)</label><textarea id="details" placeholder="Event date, venue, team size and other details"></textarea></div></div><button class="btn" id="sendEnquiry" type="button">Send enquiry on WhatsApp ↗</button><p class="note">Required fields are marked *. WhatsApp opens with a pre-filled message; press Send there to submit.</p><p id="status" class="note" role="status"></p></form></div></div></section></main><footer>© <span id="year"></span> GAJANAN EVENTS · VADODARA, GUJARAT</footer>
 <script>document.getElementById('year').textContent=new Date().getFullYear();
+const menuButton=document.querySelector('.menu-toggle');
+const siteMenu=document.getElementById('siteMenu');
+menuButton.addEventListener('click',()=>{
+  const isOpen=menuButton.getAttribute('aria-expanded')==='true';
+  menuButton.setAttribute('aria-expanded',String(!isOpen));
+  siteMenu.classList.toggle('menu-open',!isOpen);
+});
+siteMenu.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{
+  siteMenu.classList.remove('menu-open');
+  menuButton.setAttribute('aria-expanded','false');
+}));
+document.addEventListener('click',event=>{
+  if(!event.target.closest('nav')){siteMenu.classList.remove('menu-open');menuButton.setAttribute('aria-expanded','false');}
+});
 if('IntersectionObserver' in window){
   const obs=new IntersectionObserver(es=>es.forEach(e=>{
     if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}
